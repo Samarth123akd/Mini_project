@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Predictive Maintenance Dashboard</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>AI-Powered Predictive Maintenance</h1>
+    </header>
+    <main>
+      <section id="overview" class="card">
+        <h2>Overview</h2>
+        <div id="overview-stats" class="grid"></div>
+      </section>
+
+      <section id="risk" class="card">
+        <h2>Risk Summary</h2>
+        <canvas id="riskChart" width="400" height="200"></canvas>
+        <div id="risk-details"></div>
+      </section>
+
+      <section id="models" class="card">
+        <h2>Model Metrics</h2>
+        <pre id="metricsJson"></pre>
+      </section>
+
+      <section id="plots" class="card">
+        <h2>Saved Plots</h2>
+        <div id="plotsContainer"></div>
+      </section>
+
+      <section id="predict" class="card">
+        <h2>Predict Single Machine</h2>
+        <form id="predictForm">
+          <label>Type: <select name="Type"><option value="L">L</option><option value="H">H</option><option value="M">M</option></select></label>
+          <label>Air temperature [K]: <input name="Air temperature [K]" type="number" step="0.1" value="298"></label>
+          <label>Process temperature [K]: <input name="Process temperature [K]" type="number" step="0.1" value="308"></label>
+          <label>Rotational speed [rpm]: <input name="Rotational speed [rpm]" type="number" value="1500"></label>
+          <label>Torque [Nm]: <input name="Torque [Nm]" type="number" step="0.1" value="40"></label>
+          <label>Tool wear [min]: <input name="Tool wear [min]" type="number" value="10"></label>
+          <button type="submit">Predict</button>
+        </form>
+        <div id="predictResult"></div>
+      </section>
+    </main>
+
+    <script src="/static/js/dashboard.js"></script>
+  </body>
+</html>

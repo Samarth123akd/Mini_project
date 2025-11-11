@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+*.pyc
+best_model.joblib
+metrics.json
+risk_summary.json
+predictions.csv
+static/plots/*.png
